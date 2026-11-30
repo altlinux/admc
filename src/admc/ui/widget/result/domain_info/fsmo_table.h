@@ -1,6 +1,7 @@
 #ifndef FSMO_TABLE_WIDGET_H
 #define FSMO_TABLE_WIDGET_H
 
+#include <QMessageBox>
 #include <QWidget>
 
 namespace Ui {
@@ -43,6 +44,8 @@ private:
     const char *button_property_row = "row"; // capture button property to get its row
 
     void on_fsmo_capture();
+    QMessageBox::StandardButton fsmo_capture_question(
+        const QString &role);
 };
 
 #endif // FSMO_TABLE_WIDGET_H

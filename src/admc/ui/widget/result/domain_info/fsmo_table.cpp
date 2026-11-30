@@ -117,6 +117,14 @@ void FsmoTableWidget::update_role_owner(const QString &new_master_dn, const QStr
     }
 }
 
+QMessageBox::StandardButton FsmoTableWidget::fsmo_capture_question(
+    const QString &role)
+{
+    return QMessageBox::question(this,
+                                 tr("FSMO capture"),
+                                 tr("Take over the role ") + role + "?");
+}
+
 void FsmoTableWidget::on_fsmo_capture() {
     QPushButton* btn = qobject_cast<QPushButton*>(sender());
     if (!btn) {
@@ -130,8 +138,7 @@ void FsmoTableWidget::on_fsmo_capture() {
 
     int row = btn->property(button_property_row).toInt();
     const QString role_str = ui->fsmo_table->item(row, FsmoColumn_Role)->text();
-    QMessageBox::StandardButton ans = QMessageBox::question(this, tr("FSMO capture"), tr("Take over the role ") + role_str + "?");
-
+    QMessageBox::StandardButton ans = fsmo_capture_question(role_str);
     if (ans == QMessageBox::Yes) {
         FSMORole role = (FSMORole)ui->fsmo_table->item(row, FsmoColumn_Role)->data(ItemRole_FsmoRole).toInt();
         const QString role_dn = fsmo_dn_from_role(role);
