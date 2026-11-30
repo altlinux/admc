@@ -79,59 +79,51 @@ void ObjectImpl::set_buddy_console(ConsoleWidget *buddy_console) {
     };
 }
 
-// Load children of this item in scope tree
-// and load results linked to this scope item
+// Load children of this item in scope tree and load results linked to this
+// scope item
 void ObjectImpl::fetch(const QModelIndex &index) {
+    static const SearchScope SCOPE = SearchScope_Children;
     const ConsoleObjectModelIndex item(index);
-    const QString base = item.get_dn();
-    const SearchScope scope = SearchScope_Children;
+    const auto fetched = item.get_all_classes();
+    if (fetched.isEmpty()){
+        return;
+    }
+    const QString fetched_obj_class = fetched.last();
 
-    //
     // Search object's children
     //
-    // NOTE: OR user filter with containers filter so
-    // that container objects are always shown, even if
-    // they are filtered out by user filter
+    // NOTE: OR user filter with containers filter so that container objects are
+    // always shown, even if they are filtered out by user filter
     QString filter;
     if (object_filter_enabled) {
         filter = filter_OR({is_container_filter(), filter});
         filter = filter_OR({object_filter, filter});
     }
 
-    const auto fetched = item.get_all_classes();
-    if (fetched.isEmpty()){
-        return;
-    }
-    const QString fetched_obj_class = fetched.last();
     // Disable advances features option for site-related and pso objects
     if ((! g_adconfig->is_site_class(fetched_obj_class)) &&
         (fetched_obj_class != CLASS_PSO_CONTAINER)) {
         filter = advanced_features_filter(filter);
     }
 
-    const QList<QString> attributes = object_search_attributes();
+    const QStringList attributes = object_search_attributes();
+    const QString base_dn = item.get_dn();
 
-    // NOTE: do an extra search before real search for
-    // objects that should be visible in dev mode
-    const bool dev_mode = settings_get_bool(SETTING_feature_dev_mode);
-    if (dev_mode) {
+    // NOTE: do an extra search before real search for objects that should be
+    // visible in dev mode
+    if (settings_get_bool(SETTING_feature_dev_mode)) {
         AdInterface ad;
         if (ad_connected(ad, console)) {
             QHash<QString, AdObject> results;
-            dev_mode_search_results(results, ad, base);
+            dev_mode_search_results(results, ad, base_dn);
 
-            ConsoleObjectTreeOperations::add_objects_to_console(console,
-                                                                results.values(),
-                                                                index);
+            ConsoleObjectTreeOperations::add_objects_to_console(
+                console, results.values(), index);
         }
     }
 
-    ConsoleObjectTreeOperations::console_object_search(console,
-                                                       index,
-                                                       base,
-                                                       scope,
-                                                       filter,
-                                                       attributes);
+    ConsoleObjectTreeOperations::console_object_search(
+        console, index, base_dn, SCOPE, filter, attributes);
 }
 
 bool ObjectImpl::can_drop(
