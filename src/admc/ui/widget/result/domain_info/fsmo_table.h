@@ -31,7 +31,8 @@ public:
     ~FsmoTableWidget();
 
     void update(AdInterface &ad, const QList<AdObject> &hosts_list);
-    void update_role_owner(const QString &new_master_dn, const QString &fsmo_role_dn);
+    void update_role_owner(const QString &new_master_dn,
+                           const QString &fsmo_role_dn);
 
     void retranslate_ui();
     bool event(QEvent *event) override;
@@ -39,9 +40,11 @@ public:
 private:
     Ui::FsmoTableWidget *ui;
     QString current_dc_dns_name;
-    QHash<QString, QString> dn_dns_name_map; // Contains DC's DN as keys and dns host name as values
+    // Contains DC's DN as keys and dns host name as values
+    QHash<QString, QString> dn_dns_name_map;
 
-    const char *button_property_row = "row"; // capture button property to get its row
+    // capture button property to get its row
+    const char *button_property_row = "row";
 
     void on_fsmo_capture();
     QMessageBox::StandardButton fsmo_capture_question(
