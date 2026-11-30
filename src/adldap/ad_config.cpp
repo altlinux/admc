@@ -794,7 +794,7 @@ QList<QString> AdConfig::all_extended_right_classes() const {
 }
 
 QStringList AdConfig::get_site_related_classes() const {
-    const QStringList site_related_classes = {
+    static const QStringList SITE_RELATED_CLASSES = {
         CLASS_SITES_CONTAINER,
         CLASS_SITE,
         CLASS_INTER_SITE_TRANSPORT_CONTAINER,
@@ -809,7 +809,7 @@ QStringList AdConfig::get_site_related_classes() const {
         CLASS_NTDS_DSA
     };
 
-    return site_related_classes;
+    return SITE_RELATED_CLASSES;
 }
 
 /**
