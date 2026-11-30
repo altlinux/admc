@@ -104,7 +104,7 @@ void ObjectImpl::fetch(const QModelIndex &index) {
     }
     const QString fetched_obj_class = fetched.last();
     // Disable advances features option for site-related and pso objects
-    if ((! g_adconfig->get_site_related_classes().contains(fetched_obj_class)) &&
+    if ((! g_adconfig->is_site_class(fetched_obj_class)) &&
         (fetched_obj_class != CLASS_PSO_CONTAINER)) {
         filter = advanced_features_filter(filter);
     }

@@ -124,6 +124,7 @@ public:
     QList<QString> all_extended_right_classes() const;
 
     QStringList get_site_related_classes() const;
+    bool is_site_class(const QString &object_class) const;
 
 private:
     void load_extended_rights(AdInterface &ad);

@@ -812,6 +812,16 @@ QStringList AdConfig::get_site_related_classes() const {
     return site_related_classes;
 }
 
+/**
+ * Check if the given class belongs to site class list.
+ *
+ * @param object_class A class name to check.
+ * @return True if the class is site-related, false otherwise.
+ */
+bool AdConfig::is_site_class(const QString &object_class) const {
+    return get_site_related_classes().contains(object_class);
+}
+
 const QList<QString> AdConfig::get_applies_to_classes(
     const AdObject &object) const
 {
