@@ -115,16 +115,22 @@ void FsmoTableWidget::update_role_owner(const QString &new_master_dn,
 
     FSMORole role;
     if (fsmo_role_from_dn(fsmo_role_dn, role)) {
-        for (int row = 0; row < ui->fsmo_table->rowCount(); ++row) {
+        const uint32_t row_count = ui->fsmo_table->rowCount();
+        for (uint32_t row = 0; row < row_count; ++row) {
             QTableWidgetItem* role_item =
                 ui->fsmo_table->item(row, FsmoColumn_Role);
-            if (role_item &&
-                (role_item->data(Qt::UserRole).toInt() == (int)role)) {
+            if (! role_item) {
+                continue;
+            }
+            FSMORole item_role =
+                (FSMORole) role_item->data(Qt::UserRole).toInt();
+            if (item_role == role) {
                 ui->fsmo_table->item(row, FsmoColumn_Host)->setText(
                     new_master_dns_name);
                 if (new_master_dns_name == current_dc_dns_name) {
-                    QPushButton *btn = qobject_cast<QPushButton*>(
-                        ui->fsmo_table->cellWidget(row, FsmoColumn_Capture));
+                    QPushButton *btn =
+                        qobject_cast<QPushButton*>(
+                            ui->fsmo_table->cellWidget(row, FsmoColumn_Capture));
                     if (btn) {
                         btn->setText(tr("Captured"));
                         btn->setDisabled(true);
