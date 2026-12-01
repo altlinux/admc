@@ -203,5 +203,7 @@ QString settings_get_string(const QString &setting);
 int settings_get_int(const QString &setting);
 QByteArray settings_get_byte_array(const QString &setting);
 QHash<QString, QVariant> settings_get_hash(const QString &setting);
+bool settings_show_login_window_on_startup();
+bool settings_was_last_exit_logout();
 
 #endif /* SETTINGS_H */

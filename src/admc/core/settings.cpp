@@ -331,3 +331,21 @@ QByteArray settings_get_byte_array(const QString &setting) {
 QHash<QString, QVariant> settings_get_hash(const QString &setting) {
     return settings_get_variant(setting).toHash();
 }
+
+/**
+ * Check if we need to show the login window on application startup.
+ *
+ * @return True if the login window should be shown on startup, false otherwise.
+ */
+bool settings_show_login_window_on_startup() {
+    return settings_get_bool(SETTING_show_login_window_on_startup);
+}
+
+/**
+ * Check if the last exit from the application was logout.
+ *
+ * @return True if the user is logged out, false otherwise.
+ */
+bool settings_was_last_exit_logout() {
+    return settings_get_bool(SETTING_was_last_exit_logout);
+}

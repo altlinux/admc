@@ -119,10 +119,8 @@ int main(int argc, char **argv) {
 
     MainWindow *main_window = nullptr;
     MainWindowConnectionError *error_window = nullptr;
-    const bool show_login_window =
-        settings_get_bool(SETTING_show_login_window_on_startup);
-    const bool was_last_exit_logout =
-        settings_get_bool(SETTING_was_last_exit_logout);
+    const bool show_login_window = settings_show_login_window_on_startup();
+    const bool was_last_exit_logout = settings_was_last_exit_logout();
     if (show_login_window || was_last_exit_logout ||
         (default_principal != nullptr))
     {
