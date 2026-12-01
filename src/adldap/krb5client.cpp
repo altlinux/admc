@@ -676,6 +676,15 @@ QStringList Krb5Client::active_tgt_principals() const {
     return out;
 }
 
+/**
+ * Check if the Kerberos client has no active TGT principals.
+ *
+ * @return True if the client has no active principals, false otherwise.
+ */
+bool Krb5Client::has_no_active_tgt_principals() const {
+    return active_tgt_principals().isEmpty();
+}
+
 void Krb5Client::logout(bool delete_creds) {
     // Put arbitrary empty cache name to KRB5CCNAME env
     qputenv(KRB5_CC_NAME, "MEMORY:empty_ccache");

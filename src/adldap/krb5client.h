@@ -98,6 +98,7 @@ public:
     bool principal_has_cache(const QString &principal) const;
     QStringList available_principals() const;
     QStringList active_tgt_principals() const;
+    bool has_no_active_tgt_principals() const;
     void logout(bool delete_creds);
     void update_temp_caches(const QStringList &remembered_principals);
     void change_password(const QString &principal,

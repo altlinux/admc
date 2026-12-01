@@ -135,7 +135,7 @@ int main(int argc, char **argv) {
     main_window->show_changelog_on_update();
 
     if (! ad.is_connected()) {
-        bool no_principals = krb5_client->active_tgt_principals().isEmpty();
+        bool no_principals = krb5_client->has_no_active_tgt_principals();
         if (show_login_window || was_last_exit_logout || no_principals
             || (default_principal != nullptr) || (custom_dc != nullptr))
         {
