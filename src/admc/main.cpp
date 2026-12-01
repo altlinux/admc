@@ -101,9 +101,7 @@ int main(int argc, char **argv) {
     std::unique_ptr<Krb5Client> krb5_client = nullptr;
     try {
         krb5_client = std::unique_ptr<Krb5Client>(new Krb5Client);
-
-        const QString last_logged_user =
-             settings_get_string(SETTING_last_logged_user);
+        const QString last_logged_user = settings_get_last_logged_user();
         if ((default_principal == nullptr) &&
             (! last_logged_user.isEmpty()) &&
             krb5_client->active_tgt_principals().contains(last_logged_user))

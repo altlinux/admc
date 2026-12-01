@@ -349,3 +349,12 @@ bool settings_show_login_window_on_startup() {
 bool settings_was_last_exit_logout() {
     return settings_get_bool(SETTING_was_last_exit_logout);
 }
+
+/**
+ * Get the last logged user name.
+ *
+ * @return The name of the last logged user.
+ */
+QString settings_get_last_logged_user() {
+    return settings_get_string(SETTING_last_logged_user);
+}

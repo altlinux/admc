@@ -205,5 +205,6 @@ QByteArray settings_get_byte_array(const QString &setting);
 QHash<QString, QVariant> settings_get_hash(const QString &setting);
 bool settings_show_login_window_on_startup();
 bool settings_was_last_exit_logout();
+QString settings_get_last_logged_user();
 
 #endif /* SETTINGS_H */
