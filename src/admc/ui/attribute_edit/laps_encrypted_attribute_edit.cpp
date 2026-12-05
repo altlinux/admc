@@ -151,7 +151,7 @@ QJsonDocument LAPSEncryptedAttributeEdit::get_jsondocument_from_attribute_value(
         goto out;
     }
 
-    value_string = QString::fromUtf16(reinterpret_cast<const ushort*>(value));
+    value_string = QString::fromUtf16(reinterpret_cast<const char16_t*>(value));
 
     document = QJsonDocument::fromJson(value_string.toUtf8());
 
