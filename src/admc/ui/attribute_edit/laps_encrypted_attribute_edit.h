@@ -28,7 +28,10 @@ class QJsonDocument;
 class LAPSEncryptedAttributeEdit final : public AttributeEdit {
     Q_OBJECT
 public:
-    LAPSEncryptedAttributeEdit(QLineEdit *edit_arg, const QString &attribute_arg, const QString &json_field_arg, QObject *parent);
+    LAPSEncryptedAttributeEdit(QLineEdit *edit_arg,
+                               const QString &attribute_arg,
+                               const QString &json_field_arg,
+                               QObject *parent);
 
     void load(AdInterface &ad, const AdObject &object) override;
     bool apply(AdInterface &ad, const QString &dn) const override;
@@ -44,8 +47,13 @@ private:
 
     friend class StringOtherEdit;
 
-    QJsonDocument get_jsondocument_from_attribute_value(AdInterface &ad, const AdObject &object, const QString &attribute_name) const;
-    QByteArray create_attribute_value_from_jsondocument(AdInterface &ad, const QJsonDocument* document) const;
+    QJsonDocument get_jsondocument_from_attribute_value(
+        AdInterface &ad,
+        const AdObject &object,
+        const QString &attribute_name) const;
+    QByteArray create_attribute_value_from_jsondocument(
+        AdInterface &ad,
+        const QJsonDocument* document) const;
     char* get_default_principal_name() const;
 
 };

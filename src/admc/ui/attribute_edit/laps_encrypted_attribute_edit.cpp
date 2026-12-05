@@ -31,8 +31,13 @@
 
 const uint32_t DATA_OFFSET = 16;
 
-LAPSEncryptedAttributeEdit::LAPSEncryptedAttributeEdit(QLineEdit *edit_arg, const QString &attribute_arg, const QString &json_field_arg, QObject *parent)
-: AttributeEdit(parent) {
+LAPSEncryptedAttributeEdit::LAPSEncryptedAttributeEdit(
+    QLineEdit *edit_arg,
+    const QString &attribute_arg,
+    const QString &json_field_arg,
+    QObject *parent)
+    : AttributeEdit(parent)
+{
     attribute = attribute_arg;
     json_field = json_field_arg;
     edit = edit_arg;
@@ -48,10 +53,12 @@ LAPSEncryptedAttributeEdit::LAPSEncryptedAttributeEdit(QLineEdit *edit_arg, cons
         this, &AttributeEdit::edited);
 }
 
-void LAPSEncryptedAttributeEdit::load(AdInterface &ad, const AdObject &object) {
+void LAPSEncryptedAttributeEdit::load(AdInterface &ad,
+                                      const AdObject &object) {
     Q_UNUSED(ad);
 
-    QJsonDocument json_document = get_jsondocument_from_attribute_value(ad, object, attribute);
+    QJsonDocument json_document =
+        get_jsondocument_from_attribute_value(ad, object, attribute);
 
     if (json_document.isEmpty() || json_document.isNull())
     {
@@ -75,7 +82,8 @@ void LAPSEncryptedAttributeEdit::load(AdInterface &ad, const AdObject &object) {
     edit->setText(field_value.toString());
 }
 
-bool LAPSEncryptedAttributeEdit::apply(AdInterface &ad, const QString &dn) const {
+bool LAPSEncryptedAttributeEdit::apply(AdInterface &ad, const
+                                       QString &dn) const {
     Q_UNUSED(ad);
     Q_UNUSED(dn);
     return true;
@@ -85,7 +93,10 @@ void LAPSEncryptedAttributeEdit::set_enabled(const bool enabled) {
     edit->setEnabled(enabled);
 }
 
-QJsonDocument LAPSEncryptedAttributeEdit::get_jsondocument_from_attribute_value(AdInterface &ad, const AdObject &object, const QString &attribute_name) const
+QJsonDocument LAPSEncryptedAttributeEdit::get_jsondocument_from_attribute_value(
+    AdInterface &ad,
+    const AdObject &object,
+    const QString &attribute_name) const
 {
     const QByteArray encrypted_value = object.get_value(attribute_name);
 
@@ -97,7 +108,8 @@ QJsonDocument LAPSEncryptedAttributeEdit::get_jsondocument_from_attribute_value(
     uint8_t* value = NULL;
     uint32_t value_size = 0;
 
-    const uint8_t *encrypted_value_p = reinterpret_cast<const uint8_t*>(encrypted_value.data() + DATA_OFFSET);
+    const uint8_t *encrypted_value_p =
+        reinterpret_cast<const uint8_t*>(encrypted_value.data() + DATA_OFFSET);
     uint32_t encrypted_value_s = encrypted_value.size() - DATA_OFFSET;
 
     char* dc = nullptr;
