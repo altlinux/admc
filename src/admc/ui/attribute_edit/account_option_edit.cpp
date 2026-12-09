@@ -36,7 +36,12 @@ AccountOptionEdit::AccountOptionEdit(QCheckBox *check_arg,
     check = check_arg;
 
     connect(
-        check, &QCheckBox::stateChanged,
+        check,
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+        &QCheckBox::checkStateChanged,
+#else
+        &QCheckBox::stateChanged,
+#endif
         this, &AttributeEdit::edited);
 }
 
