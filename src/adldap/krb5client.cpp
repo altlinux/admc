@@ -526,8 +526,8 @@ void Krb5Client::Krb5ClientImpl::change_password(
     const QByteArray NEW_PASSWORD_BYTES = new_password.toUtf8();
     const char *NEW_PASSWORD = NEW_PASSWORD_BYTES.constData();
     int result_code = 0;
-    krb5_data result_code_string = {0};
-    krb5_data result_string = {0};
+    krb5_data result_code_string{};
+    krb5_data result_string{};
 
     result = krb5_change_password(
         context,
